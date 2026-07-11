@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confluent Financial · 汇流财富 — 跨境财富 · 家族传承</title>
+<meta name="description" content="Confluent Financial 汇流财富：为高净值及跨境家庭，提供以人寿保险规划为核心、结合税务视角的财富保全与家族传承咨询。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0C2621; --ink-2:#113630; --ink-3:#0a1f1b;
+    --paper:#EDF0EA; --paper-2:#F5F6F1;
+    --jade:#3F8A72; --jade-bright:#5FB897; --brass:#B08D57;
+    --text-dark:#152420; --text-light:#E7EEE9;
+    --muted-light:#9BB2AA; --muted-dark:#5B6B64;
+    --line-dark:rgba(20,36,32,0.14); --line-light:rgba(231,238,233,0.16);
+    --serif:'Fraunces','Noto Serif SC','Noto Serif TC',Georgia,serif;
+    --sans:'Instrument Sans','Noto Sans SC','Noto Sans TC',system-ui,sans-serif;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--text-dark);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.14;letter-spacing:-0.01em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+  .eyebrow{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--jade)}
+  .eyebrow.on-ink{color:var(--jade-bright)}
+
+  /* NAV */
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:transparent;transition:background .4s,box-shadow .4s,padding .4s;padding:22px 0}
+  header.nav.scrolled{background:rgba(12,38,33,0.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line-light);padding:14px 0}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:baseline;gap:2px;color:var(--text-light)}
+  .brand .mark{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-0.02em}
+  .brand .mark .cn{font-family:var(--serif);opacity:.85;font-size:18px;margin-left:6px}
+  .nav-links{display:flex;align-items:center;gap:28px}
+  .nav-links a{color:var(--text-light);font-size:14.5px;font-weight:500;opacity:.82;transition:opacity .2s}
+  .nav-links a:hover{opacity:1}
+  .nav-actions{display:flex;align-items:center;gap:14px}
+  .lang-toggle{display:flex;align-items:center;border:1px solid var(--line-light);border-radius:999px;overflow:hidden}
+  .lang-toggle button{background:none;border:none;cursor:pointer;color:var(--muted-light);font-family:var(--sans);font-size:12.5px;font-weight:600;padding:6px 11px;transition:.2s}
+  .lang-toggle button.active{background:var(--jade);color:#fff}
+  .btn-cta{display:inline-block;background:var(--jade-bright);color:var(--ink-3);font-weight:600;font-size:14px;padding:10px 20px;border-radius:999px;transition:transform .2s,background .2s;border:none;cursor:pointer;font-family:var(--sans)}
+  .btn-cta:hover{background:#7ccbab;transform:translateY(-1px)}
+  .nav-toggle{display:none;background:none;border:none;color:var(--text-light);cursor:pointer;padding:6px}
+
+  /* HERO */
+  .hero{position:relative;background:var(--ink);color:var(--text-light);min-height:100vh;display:flex;align-items:center;padding:160px 0 90px;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .hero-bg svg{width:100%;height:100%;display:block}
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 70% 20%,rgba(95,184,151,0.10),transparent 55%)}
+  .hero-inner{position:relative;z-index:2;max-width:760px}
+  .hero .eyebrow{margin-bottom:26px;display:block}
+  .hero h1{font-size:clamp(40px,6vw,74px);font-weight:500;letter-spacing:-0.02em;margin-bottom:26px}
+  .hero h1 .accent{color:var(--jade-bright);font-style:italic;font-weight:400}
+  .hero p.lead{font-size:clamp(16px,1.5vw,19px);color:var(--muted-light);max-width:600px;margin-bottom:38px;line-height:1.7}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .btn-ghost{display:inline-block;color:var(--text-light);font-weight:500;font-size:15px;padding:11px 4px;border-bottom:1px solid var(--jade-bright);transition:.2s}
+  .btn-ghost:hover{color:var(--jade-bright)}
+  .btn-solid{display:inline-block;background:var(--jade-bright);color:var(--ink-3);font-weight:600;font-size:15px;padding:13px 26px;border-radius:999px;transition:.2s;border:none;cursor:pointer;font-family:var(--sans)}
+  .btn-solid:hover{background:#7ccbab;transform:translateY(-1px)}
+
+  /* SECTIONS */
+  section{padding:110px 0}
+  .sec-head{max-width:720px;margin-bottom:56px}
+  .sec-head .eyebrow{display:block;margin-bottom:18px}
+  .sec-head h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:20px}
+  .sec-head p{color:var(--muted-dark);font-size:17px;max-width:620px}
+
+  /* ABOUT */
+  .about{background:var(--paper)}
+  .about-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:64px;align-items:start}
+  .about-copy p{margin-bottom:20px;color:#2c3a35;font-size:16.5px}
+  .about-copy p:last-child{margin-bottom:0}
+  .about-side{background:var(--ink);color:var(--text-light);border-radius:20px;padding:38px 34px;overflow:hidden}
+  .about-side .eyebrow{display:block;margin-bottom:24px}
+  .credlist{list-style:none;display:flex;flex-direction:column}
+  .credlist li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--line-light)}
+  .credlist li:last-child{border-bottom:none}
+  .credlist .k{color:var(--muted-light);font-size:13.5px;font-weight:500}
+  .credlist .v{font-family:var(--serif);font-size:19px;color:var(--text-light);text-align:right}
+  .credlist .v .big{color:var(--jade-bright)}
+
+  /* SERVICES */
+  .services{background:var(--ink);color:var(--text-light)}
+  .services .sec-head h2{color:var(--text-light)}
+  .services .sec-head p{color:var(--muted-light)}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-light);border:1px solid var(--line-light);border-radius:18px;overflow:hidden}
+  .svc{background:var(--ink);padding:38px 30px;transition:background .3s;min-height:230px;display:flex;flex-direction:column}
+  .svc:hover{background:var(--ink-2)}
+  .svc .num{font-family:var(--serif);font-size:14px;color:var(--brass);letter-spacing:.05em;margin-bottom:22px}
+  .svc h3{font-size:22px;color:var(--text-light);margin-bottom:8px}
+  .svc .en-label{font-size:12.5px;letter-spacing:.06em;color:var(--jade-bright);text-transform:uppercase;font-weight:600;margin-bottom:16px}
+  .svc p{color:var(--muted-light);font-size:15px;line-height:1.65}
+
+  /* WHY */
+  .why{background:var(--paper-2)}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:14px}
+  .why-item .icon{width:44px;height:44px;border-radius:12px;background:rgba(63,138,114,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--jade)}
+  .why-item h4{font-size:19px;margin-bottom:10px}
+  .why-item p{color:var(--muted-dark);font-size:15px}
+
+  /* LEGACY */
+  .legacy{background:var(--ink);color:var(--text-light);position:relative;overflow:hidden}
+  .legacy-bg{position:absolute;inset:0;z-index:0;opacity:.5;pointer-events:none}
+  .legacy .wrap{position:relative;z-index:2}
+  .legacy-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .legacy h2{font-size:clamp(30px,3.8vw,48px);color:var(--text-light);margin-bottom:24px}
+  .legacy h2 .accent{color:var(--jade-bright);font-style:italic;font-weight:400}
+  .legacy p{color:var(--muted-light);font-size:17px;line-height:1.75;margin-bottom:18px}
+  .legacy .pillars{list-style:none;display:flex;flex-direction:column;gap:2px}
+  .legacy .pillars li{padding:20px 22px;border:1px solid var(--line-light);border-radius:14px;display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,0.02)}
+  .legacy .pillars .dot{width:9px;height:9px;border-radius:50%;background:var(--jade-bright);margin-top:8px;flex-shrink:0}
+  .legacy .pillars strong{font-family:var(--serif);font-weight:500;font-size:17px;display:block;margin-bottom:4px}
+  .legacy .pillars span.desc{color:var(--muted-light);font-size:14.5px}
+
+  /* INSIGHTS / BLOG */
+  .insights{background:var(--paper)}
+  .insights .sec-head{display:flex;justify-content:space-between;align-items:flex-end;max-width:none;flex-wrap:wrap;gap:20px}
+  .insights .sec-head .head-left{max-width:620px}
+  .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .post{background:var(--paper-2);border:1px solid var(--line-dark);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;cursor:pointer}
+  .post:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(12,38,33,0.4)}
+  .post .meta{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .post .cat{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--jade);background:rgba(63,138,114,0.1);padding:4px 10px;border-radius:999px}
+  .post .date{font-size:13px;color:var(--muted-dark)}
+  .post h3{font-size:20px;line-height:1.32;margin-bottom:12px;color:var(--text-dark)}
+  .post p{font-size:14.5px;color:var(--muted-dark);line-height:1.6;flex:1;margin-bottom:20px}
+  .post .more{font-size:14px;font-weight:600;color:var(--jade)}
+  .blog-note{margin-top:26px;font-size:12.5px;color:var(--muted-dark)}
+  .link-all{font-size:15px;font-weight:600;color:var(--jade);border-bottom:1px solid var(--jade);padding-bottom:2px;white-space:nowrap}
+
+  /* CONTACT */
+  .contact{background:var(--paper-2)}
+  .contact-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:64px;align-items:start}
+  .contact-info h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:22px}
+  .contact-info .lead{color:var(--muted-dark);font-size:17px;margin-bottom:34px;max-width:400px}
+  .info-row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line-dark);align-items:flex-start}
+  .info-row:last-child{border-bottom:none}
+  .info-row .lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--jade);font-weight:600;min-width:88px;padding-top:3px}
+  .info-row .val{font-size:16px;color:var(--text-dark)}
+  .form-card{background:#fff;border:1px solid var(--line-dark);border-radius:20px;padding:38px 34px}
+  .form-card h3{font-size:22px;margin-bottom:6px}
+  .form-card .sub{color:var(--muted-dark);font-size:14px;margin-bottom:26px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:7px}
+  .field input,.field textarea,.field select{width:100%;padding:12px 14px;border:1px solid var(--line-dark);border-radius:10px;background:#fff;font-family:var(--sans);font-size:15px;color:var(--text-dark);transition:border .2s}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--jade)}
+  .field textarea{resize:vertical;min-height:96px}
+  .form-note{font-size:12.5px;color:var(--muted-dark);margin-top:6px}
+
+  /* FOOTER */
+  footer.site{background:var(--ink-3);color:var(--muted-light);padding:60px 0 40px}
+  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid var(--line-light)}
+  .foot-brand .mark{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--text-light)}
+  .foot-brand p{font-size:14px;margin-top:12px;max-width:320px;color:var(--muted-light)}
+  .foot-nav{display:flex;gap:60px;flex-wrap:wrap}
+  .foot-col h5{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--jade-bright);margin-bottom:16px;font-weight:600}
+  .foot-col a{display:block;color:var(--muted-light);font-size:14.5px;margin-bottom:10px;transition:color .2s}
+  .foot-col a:hover{color:var(--text-light)}
+  .disclosure{padding-top:30px;font-size:12px;line-height:1.7;color:#6f847c}
+  .copyright{margin-top:22px;font-size:12.5px;color:#5a6d66;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+  .reveal.in{opacity:1;transform:none}
+
+  /* RESPONSIVE */
+  @media(max-width:960px){
+    .about-grid,.contact-grid,.legacy-grid{grid-template-columns:1fr;gap:40px}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .why-grid{grid-template-columns:1fr 1fr;gap:32px}
+    .blog-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:720px){
+    .wrap{padding:0 22px}
+    section{padding:80px 0}
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(12,38,33,0.97);backdrop-filter:blur(10px);flex-direction:column;align-items:flex-start;padding:18px 22px;gap:16px;border-top:1px solid var(--line-light)}
+    header.nav.open .nav-links{display:flex}
+    .nav-toggle{display:block}
+    .svc-grid,.why-grid,.blog-grid{grid-template-columns:1fr}
+    .hero{padding:140px 0 70px;min-height:auto}
+    .foot-top{flex-direction:column}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    *{animation:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body data-lang="cn">
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <span class="mark">Confluent<span class="cn" data-cn="汇流" data-zh="匯流" data-en="">汇流</span></span>
+    </a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#about" data-cn="关于我们" data-zh="關於我們" data-en="About">关于我们</a>
+      <a href="#services" data-cn="核心服务" data-zh="核心服務" data-en="Services">核心服务</a>
+      <a href="#why" data-cn="为何选择" data-zh="為何選擇" data-en="Why us">为何选择</a>
+      <a href="#legacy" data-cn="财富传承" data-zh="財富傳承" data-en="Legacy">财富传承</a>
+      <a href="#insights" data-cn="观点洞察" data-zh="觀點洞察" data-en="Insights">观点洞察</a>
+      <a href="#contact" data-cn="联系我们" data-zh="聯絡我們" data-en="Contact">联系我们</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btn-cn" class="active" onclick="setLang('cn')">简</button>
+        <button id="btn-zh" onclick="setLang('zh')">繁</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+      <a href="#contact" class="btn-cta" data-cn="预约咨询" data-zh="預約諮詢" data-en="Book a call">预约咨询</a>
+      <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="flow" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5FB897" stop-opacity="0"/>
+          <stop offset="0.5" stop-color="#5FB897" stop-opacity="0.55"/>
+          <stop offset="1" stop-color="#B08D57" stop-opacity="0.25"/>
+        </linearGradient>
+        <linearGradient id="flow2" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3F8A72" stop-opacity="0"/>
+          <stop offset="0.55" stop-color="#3F8A72" stop-opacity="0.5"/>
+          <stop offset="1" stop-color="#5FB897" stop-opacity="0.3"/>
+        </linearGradient>
+      </defs>
+      <path d="M -80,150 C 300,180 480,360 720,470 C 940,570 1120,760 1520,830" fill="none" stroke="url(#flow)" stroke-width="1.4"/>
+      <path d="M -80,260 C 320,300 520,430 720,500 C 960,585 1160,700 1520,720" fill="none" stroke="url(#flow)" stroke-width="1"/>
+      <path d="M 1520,120 C 1140,170 960,350 720,470 C 500,580 320,760 -80,820" fill="none" stroke="url(#flow2)" stroke-width="1.4"/>
+      <path d="M 1520,240 C 1180,290 980,420 720,500 C 480,590 300,700 -80,700" fill="none" stroke="url(#flow2)" stroke-width="1"/>
+      <circle cx="720" cy="485" r="4" fill="#7ccbab"/>
+    </svg>
+  </div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow on-ink" data-cn="跨境财富 · 家族传承" data-zh="跨境財富 · 家族傳承" data-en="Cross-border wealth · Family legacy">跨境财富 · 家族传承</span>
+    <h1 data-cn-html='跨越东西，<span class="accent">汇流成河。</span>' data-zh-html='跨越東西，<span class="accent">匯流成河。</span>' data-en-html='Where East and West <span class="accent">converge.</span>'>跨越东西，<span class="accent">汇流成河。</span></h1>
+    <p class="lead" data-cn="汇流财富为高净值及跨境家庭，提供以人寿保险规划为核心、结合税务视角的财富保全与家族传承咨询。" data-zh="匯流財富為高淨值及跨境家庭，提供以人壽保險規劃為核心、結合稅務視角的財富保全與家族傳承諮詢。" data-en="Confluent Financial advises high-net-worth and cross-border families on protecting and passing on wealth — with insurance planning at the core and a tax perspective throughout.">汇流财富为高净值及跨境家庭，提供以人寿保险规划为核心、结合税务视角的财富保全与家族传承咨询。</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-solid" data-cn="预约一对一咨询" data-zh="預約一對一諮詢" data-en="Book a private consultation">预约一对一咨询</a>
+      <a href="#services" class="btn-ghost" data-cn="了解核心服务 →" data-zh="了解核心服務 →" data-en="Explore our services →">了解核心服务 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-cn="关于汇流" data-zh="關於匯流" data-en="About Confluent">关于汇流</span>
+      <h2 data-cn="二十年，站在税务与保障的汇流处" data-zh="二十年，站在稅務與保障的匯流處" data-en="Two decades at the confluence of tax and protection">二十年，站在税务与保障的汇流处</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p data-cn="汇流财富（Confluent Financial）由一位拥有逾二十年金融服务经验的资深顾问创立。我们专注服务往来于美国与中国、香港之间的高净值家庭——这些家庭的资产、税务与传承需求，横跨两套截然不同的制度。" data-zh="匯流財富（Confluent Financial）由一位擁有逾二十年金融服務經驗的資深顧問創立。我們專注服務往來於美國與中國、香港之間的高淨值家庭——這些家庭的資產、稅務與傳承需求，橫跨兩套截然不同的制度。" data-en="Confluent Financial was founded by a senior advisor with more than twenty years in financial services. We work with high-net-worth families who move between the United States, mainland China, and Hong Kong — families whose assets, taxes, and succession plans span two very different systems.">汇流财富（Confluent Financial）由一位拥有逾二十年金融服务经验的资深顾问创立。我们专注服务往来于美国与中国、香港之间的高净值家庭——这些家庭的资产、税务与传承需求，横跨两套截然不同的制度。</p>
+        <p data-cn="我们相信，真正的财富规划不在于推销单一产品，而在于让保险、税务与传承结构彼此契合、汇聚成一个整体。作为美国国税局注册的税务代理人（IRS Enrolled Agent），我们得以将税务视角贯穿于每一项规划之中——这正是多数保险经纪所欠缺的一环。" data-zh="我們相信，真正的財富規劃不在於推銷單一產品，而在於讓保險、稅務與傳承結構彼此契合、匯聚成一個整體。作為美國國稅局註冊的稅務代理人（IRS Enrolled Agent），我們得以將稅務視角貫穿於每一項規劃之中——這正是多數保險經紀所欠缺的一環。" data-en="We believe real planning isn't about selling a single product. It's about making insurance, tax, and succession structures fit together into one coherent whole. As an IRS Enrolled Agent, we bring a tax lens to every plan — a perspective most insurance brokers simply don't have.">我们相信，真正的财富规划不在于推销单一产品，而在于让保险、税务与传承结构彼此契合、汇聚成一个整体。作为美国国税局注册的税务代理人（IRS Enrolled Agent），我们得以将税务视角贯穿于每一项规划之中——这正是多数保险经纪所欠缺的一环。</p>
+        <p data-cn="我们立足纽约曼哈顿中城，以双语、亲身、注重细节的方式服务客户。我们相信，重要的规划值得面对面。" data-zh="我們立足紐約曼哈頓中城，以雙語、親身、注重細節的方式服務客戶。我們相信，重要的規劃值得面對面。" data-en="Based in Midtown Manhattan, we serve clients in a bilingual, in-person, detail-driven way. We believe the decisions that matter deserve to be made face to face.">我们立足纽约曼哈顿中城，以双语、亲身、注重细节的方式服务客户。我们相信，重要的规划值得面对面。</p>
+      </div>
+      <aside class="about-side reveal">
+        <span class="eyebrow on-ink" data-cn="资历概览" data-zh="資歷概覽" data-en="At a glance">资历概览</span>
+        <ul class="credlist">
+          <li><span class="k" data-cn="行业经验" data-zh="行業經驗" data-en="Experience">行业经验</span><span class="v"><span class="big">20+</span> <span data-cn="年" data-zh="年" data-en="years">年</span></span></li>
+          <li><span class="k" data-cn="税务资格" data-zh="稅務資格" data-en="Tax credential">税务资格</span><span class="v">IRS Enrolled Agent</span></li>
+          <li><span class="k" data-cn="服务对象" data-zh="服務對象" data-en="We serve">服务对象</span><span class="v" data-cn="跨境高净值家庭" data-zh="跨境高淨值家庭" data-en="Cross-border HNW families">跨境高净值家庭</span></li>
+          <li><span class="k" data-cn="执业州别" data-zh="執業州別" data-en="Licensed in">执业州别</span><span class="v">NY · NJ · FL · SC · PA</span></li>
+          <li><span class="k" data-cn="服务语言" data-zh="服務語言" data-en="Languages">服务语言</span><span class="v" data-cn="中文 · English" data-zh="中文 · English" data-en="Mandarin · English">中文 · English</span></li>
+          <li><span class="k" data-cn="办公室" data-zh="辦公室" data-en="Office">办公室</span><span class="v" data-cn="曼哈顿中城" data-zh="曼哈頓中城" data-en="Midtown Manhattan">曼哈顿中城</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow on-ink" data-cn="核心服务" data-zh="核心服務" data-en="Our services">核心服务</span>
+      <h2 data-cn="以保险规划为核心，兼顾税务视角" data-zh="以保險規劃為核心，兼顧稅務視角" data-en="Insurance planning at the core, with a tax perspective throughout">以保险规划为核心，兼顾税务视角</h2>
+      <p data-cn="我们不做包罗万象，而是把跨境高净值家庭最关键的几件事做深、做透。" data-zh="我們不做包羅萬象，而是把跨境高淨值家庭最關鍵的幾件事做深、做透。" data-en="We don't try to do everything. We go deep on the few things that matter most to cross-border high-net-worth families.">我们不做包罗万象，而是把跨境高净值家庭最关键的几件事做深、做透。</p>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="svc"><div class="num">01</div><div class="en-label">PPLI / PPVUL</div>
+        <h3 data-cn="私募人寿保险" data-zh="私募人壽保險" data-en="Private Placement Life">私募人寿保险</h3>
+        <p data-cn="针对适合此架构的高净值家庭，就私募人寿保险的设计与配置提供规划咨询。" data-zh="針對適合此架構的高淨值家庭，就私募人壽保險的設計與配置提供規劃諮詢。" data-en="Planning and consulting on private placement life insurance structures for the families they suit.">针对适合此架构的高净值家庭，就私募人寿保险的设计与配置提供规划咨询。</p>
+      </div>
+      <div class="svc"><div class="num">02</div><div class="en-label">VUL</div>
+        <h3 data-cn="变额万能寿险" data-zh="變額萬能壽險" data-en="Variable Universal Life">变额万能寿险</h3>
+        <p data-cn="就以人寿保险为核心的长期财富规划，提供架构设计与配置咨询。" data-zh="就以人壽保險為核心的長期財富規劃，提供架構設計與配置諮詢。" data-en="Consulting on long-term wealth planning built around permanent life insurance.">就以人寿保险为核心的长期财富规划，提供架构设计与配置咨询。</p>
+      </div>
+      <div class="svc"><div class="num">03</div><div class="en-label">Annuities</div>
+        <h3 data-cn="年金规划" data-zh="年金規劃" data-en="Annuity Planning">年金规划</h3>
+        <p data-cn="就年金配置与退休现金流安排，提供规划与咨询。" data-zh="就年金配置與退休現金流安排，提供規劃與諮詢。" data-en="Planning and consulting on annuities and retirement income arrangements.">就年金配置与退休现金流安排，提供规划与咨询。</p>
+      </div>
+      <div class="svc"><div class="num">04</div><div class="en-label">Tax-Integrated Planning</div>
+        <h3 data-cn="税务整合规划" data-zh="稅務整合規劃" data-en="Tax-Integrated Planning">税务整合规划</h3>
+        <p data-cn="以注册税务代理人（EA）的视角，将保险与财务决策纳入整体税务考量。" data-zh="以註冊稅務代理人（EA）的視角，將保險與財務決策納入整體稅務考量。" data-en="Bringing an Enrolled Agent's tax perspective to insurance and financial decisions.">以注册税务代理人（EA）的视角，将保险与财务决策纳入整体税务考量。</p>
+      </div>
+      <div class="svc"><div class="num">05</div><div class="en-label">Trust &amp; Legacy</div>
+        <h3 data-cn="信托与传承结构" data-zh="信託與傳承結構" data-en="Trust &amp; Legacy Structures">信托与传承结构</h3>
+        <p data-cn="配合信托架构（如 ILIT），就跨境财富传承与资产保全提供规划咨询。" data-zh="配合信託架構（如 ILIT），就跨境財富傳承與資產保全提供規劃諮詢。" data-en="Consulting on cross-border succession and asset protection alongside trust structures such as ILITs.">配合信托架构（如 ILIT），就跨境财富传承与资产保全提供规划咨询。</p>
+      </div>
+      <div class="svc"><div class="num">06</div><div class="en-label">Cross-Border Advisory</div>
+        <h3 data-cn="跨境财富咨询" data-zh="跨境財富諮詢" data-en="Cross-Border Advisory">跨境财富咨询</h3>
+        <p data-cn="为往来美中、美港的家庭，协调两地制度下的资产配置与传承安排，跨越语言与制度的落差。" data-zh="為往來美中、美港的家庭，協調兩地制度下的資產配置與傳承安排，跨越語言與制度的落差。" data-en="Coordinating assets and succession across systems for U.S.–China and U.S.–Hong Kong families, bridging both language and regulatory gaps.">为往来美中、美港的家庭，协调两地制度下的资产配置与传承安排，跨越语言与制度的落差。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-cn="为何选择汇流" data-zh="為何選擇匯流" data-en="Why Confluent">为何选择汇流</span>
+      <h2 data-cn="四件别人做不到的事" data-zh="四件別人做不到的事" data-en="Four things that set us apart">四件别人做不到的事</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v20M5 6l14 12M19 6L5 18"/></svg></div>
+        <h4 data-cn="税务为本" data-zh="稅務為本" data-en="Tax at the core">税务为本</h4>
+        <p data-cn="注册税务代理人（EA）身份，让每项保险与财务决策都先纳入税务考量。" data-zh="註冊稅務代理人（EA）身份，讓每項保險與財務決策都先納入稅務考量。" data-en="As an IRS Enrolled Agent, every insurance and financial decision is weighed with tax in mind first.">注册税务代理人（EA）身份，让每项保险与财务决策都先纳入税务考量。</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16M4 12h16M4 19h10"/></svg></div>
+        <h4 data-cn="真正双语" data-zh="真正雙語" data-en="Truly bilingual">真正双语</h4>
+        <p data-cn="中英文自如切换，复杂的税务与保险条款，都能用您最熟悉的语言说清楚。" data-zh="中英文自如切換，複雜的稅務與保險條款，都能用您最熟悉的語言說清楚。" data-en="Fluent in Mandarin and English — complex tax and policy terms explained in the language you think in.">中英文自如切换，复杂的税务与保险条款，都能用您最熟悉的语言说清楚。</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg></div>
+        <h4 data-cn="跨境视野" data-zh="跨境視野" data-en="Cross-border fluency">跨境视野</h4>
+        <p data-cn="熟悉美中、美港家庭的资产与传承脉络，理解制度落差，也理解文化落差。" data-zh="熟悉美中、美港家庭的資產與傳承脈絡，理解制度落差，也理解文化落差。" data-en="Deep familiarity with U.S.–China and U.S.–Hong Kong families — the regulatory gaps and the cultural ones.">熟悉美中、美港家庭的资产与传承脉络，理解制度落差，也理解文化落差。</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.35-9-8a5 5 0 019-3 5 5 0 019 3c-2 3.65-9 8-9 8z"/></svg></div>
+        <h4 data-cn="亲身服务" data-zh="親身服務" data-en="High-touch, in person">亲身服务</h4>
+        <p data-cn="重要的规划值得面对面。顾问经常往返各州，与客户亲自会面。" data-zh="重要的規劃值得面對面。顧問經常往返各州，與客戶親自會面。" data-en="The decisions that matter deserve to be made in person — we travel across states to meet clients face to face.">重要的规划值得面对面。顾问经常往返各州，与客户亲自会面。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGACY -->
+<section class="legacy" id="legacy">
+  <div class="legacy-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+      <path d="M -50,120 C 350,160 560,340 760,360 C 980,382 1180,240 1500,300" fill="none" stroke="#5FB897" stroke-opacity="0.18" stroke-width="1"/>
+      <path d="M -50,560 C 350,520 560,380 760,360 C 980,340 1180,480 1500,420" fill="none" stroke="#B08D57" stroke-opacity="0.14" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="legacy-grid">
+      <div class="reveal">
+        <span class="eyebrow on-ink" data-cn="财富传承" data-zh="財富傳承" data-en="Wealth &amp; Legacy">财富传承</span>
+        <h2 data-cn-html='为家族财富，筑一道<span class="accent">跨境防火墙</span>' data-zh-html='為家族財富，築一道<span class="accent">跨境防火牆</span>' data-en-html='A <span class="accent">firewall</span> for family wealth, across borders'>为家族财富，筑一道<span class="accent">跨境防火墙</span></h2>
+        <p data-cn="财富的挑战，往往不在于创造，而在于保全与传承。透过人寿保险、信托与整体规划的配合，我们协助家族将资产有序地传向下一代——隔离风险，让家族企业与财富得以延续。" data-zh="財富的挑戰，往往不在於創造，而在於保全與傳承。透過人壽保險、信託與整體規劃的配合，我們協助家族將資產有序地傳向下一代——隔離風險，讓家族企業與財富得以延續。" data-en="The hardest part of wealth is rarely making it — it's keeping it and passing it on. Working across life insurance, trusts, and overall planning, we help families move wealth to the next generation, ring-fencing risk so family enterprises and wealth endure.">财富的挑战，往往不在于创造，而在于保全与传承。透过人寿保险、信托与整体规划的配合，我们协助家族将资产有序地传向下一代——隔离风险，让家族企业与财富得以延续。</p>
+        <p data-cn="秉持“家族财富、传承百年”的理念，我们为每一个家庭量身设计，而非套用模板。" data-zh="秉持「家族財富、傳承百年」的理念，我們為每一個家庭量身設計，而非套用模板。" data-en="Guided by the idea that family wealth should last generations, we design around each family — never from a template.">秉持“家族财富、传承百年”的理念，我们为每一个家庭量身设计，而非套用模板。</p>
+      </div>
+      <ul class="pillars reveal">
+        <li><span class="dot"></span><div><strong data-cn="资产保全" data-zh="資產保全" data-en="Asset protection">资产保全</strong><span class="desc" data-cn="以保险与信托结构隔离风险，为家族资产设立防护层。" data-zh="以保險與信託結構隔離風險，為家族資產設立防護層。" data-en="Insurance and trust structures that ring-fence risk and shield family assets.">以保险与信托结构隔离风险，为家族资产设立防护层。</span></div></li>
+        <li><span class="dot"></span><div><strong data-cn="税务考量" data-zh="稅務考量" data-en="Tax awareness">税务考量</strong><span class="desc" data-cn="在合规框架下，将税务纳入跨境传承规划的整体考量。" data-zh="在合規框架下，將稅務納入跨境傳承規劃的整體考量。" data-en="Bringing tax into the overall succession plan, within a compliant framework.">在合规框架下，将税务纳入跨境传承规划的整体考量。</span></div></li>
+        <li><span class="dot"></span><div><strong data-cn="有序传承" data-zh="有序傳承" data-en="Orderly succession">有序传承</strong><span class="desc" data-cn="让财富按照家族的意愿，清晰、有序地传向下一代。" data-zh="讓財富按照家族的意願，清晰、有序地傳向下一代。" data-en="Wealth passed to the next generation clearly and in line with the family's wishes.">让财富按照家族的意愿，清晰、有序地传向下一代。</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS / BLOG -->
+<section class="insights" id="insights">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="head-left">
+        <span class="eyebrow" data-cn="观点洞察" data-zh="觀點洞察" data-en="Insights">观点洞察</span>
+        <h2 data-cn="财富规划的思考" data-zh="財富規劃的思考" data-en="Notes on planning">财富规划的思考</h2>
+        <p data-cn="我们把日常与客户讨论的问题，写成一篇篇平实、可读的文章。" data-zh="我們把日常與客戶討論的問題，寫成一篇篇平實、可讀的文章。" data-en="We turn the questions we discuss with clients into short, plain-language articles.">我们把日常与客户讨论的问题，写成一篇篇平实、可读的文章。</p>
+      </div>
+      <a href="#insights" class="link-all" data-cn="查看全部文章 →" data-zh="查看全部文章 →" data-en="View all articles →">查看全部文章 →</a>
+    </div>
+    <div class="blog-grid">
+      <article class="post reveal">
+        <div class="meta"><span class="cat" data-cn="私募寿险" data-zh="私募壽險" data-en="PPLI">私募寿险</span><span class="date">2026.06</span></div>
+        <h3 data-cn="私募人寿保险（PPLI）：适合哪些高净值家庭？" data-zh="私募人壽保險（PPLI）：適合哪些高淨值家庭？" data-en="Private Placement Life Insurance: which families is it for?">私募人寿保险（PPLI）：适合哪些高净值家庭？</h3>
+        <p data-cn="从适用对象与门槛谈起，看看 PPLI 架构适合哪一类家庭。" data-zh="從適用對象與門檻談起，看看 PPLI 架構適合哪一類家庭。" data-en="Starting from who qualifies and the thresholds involved — is PPLI a fit for your family?">从适用对象与门槛谈起，看看 PPLI 架构适合哪一类家庭。</p>
+        <span class="more" data-cn="阅读全文 →" data-zh="閱讀全文 →" data-en="Read →">阅读全文 →</span>
+      </article>
+      <article class="post reveal">
+        <div class="meta"><span class="cat" data-cn="保险知识" data-zh="保險知識" data-en="Basics">保险知识</span><span class="date">2026.05</span></div>
+        <h3 data-cn="把长期配置放进寿险，和放进券商账户，有什么不同？" data-zh="把長期配置放進壽險，和放進券商帳戶，有什麼不同？" data-en="Life insurance vs. a brokerage account: what's the difference?">把长期配置放进寿险，和放进券商账户，有什么不同？</h3>
+        <p data-cn="同样是长期配置，两种“容器”在传承与规划上的考量并不相同。" data-zh="同樣是長期配置，兩種「容器」在傳承與規劃上的考量並不相同。" data-en="The same long-term holdings can sit in different “wrappers” — with different planning considerations.">同样是长期配置，两种“容器”在传承与规划上的考量并不相同。</p>
+        <span class="more" data-cn="阅读全文 →" data-zh="閱讀全文 →" data-en="Read →">阅读全文 →</span>
+      </article>
+      <article class="post reveal">
+        <div class="meta"><span class="cat" data-cn="跨境传承" data-zh="跨境傳承" data-en="Cross-border">跨境传承</span><span class="date">2026.04</span></div>
+        <h3 data-cn="跨境传承：美中家庭常忽略的三个规划盲点" data-zh="跨境傳承：美中家庭常忽略的三個規劃盲點" data-en="Cross-border succession: three planning blind spots U.S.–China families miss">跨境传承：美中家庭常忽略的三个规划盲点</h3>
+        <p data-cn="从遗产规划到跨境申报，跨境家庭常忽略的几个环节。" data-zh="從遺產規劃到跨境申報，跨境家庭常忽略的幾個環節。" data-en="From estate planning to cross-border reporting, a few things families often overlook.">从遗产规划到跨境申报，跨境家庭常忽略的几个环节。</p>
+        <span class="more" data-cn="阅读全文 →" data-zh="閱讀全文 →" data-en="Read →">阅读全文 →</span>
+      </article>
+    </div>
+    <p class="blog-note" data-cn="※ 以上为示意文章，标题与架构可保留，内容待撰写；点击暂未连接文章页。" data-zh="※ 以上為示意文章，標題與架構可保留，內容待撰寫；點擊暫未連接文章頁。" data-en="※ Sample articles — titles and structure can stay; content to be written. Links are not yet wired to article pages.">※ 以上为示意文章，标题与架构可保留，内容待撰写；点击暂未连接文章页。</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="eyebrow" data-cn="联系我们" data-zh="聯絡我們" data-en="Get in touch">联系我们</span>
+        <h2 data-cn="从一次对话开始" data-zh="從一次對話開始" data-en="It starts with a conversation">从一次对话开始</h2>
+        <p class="lead" data-cn="无论您正在规划跨境传承，或只是想了解私募寿险是否适合您，都欢迎预约一次一对一咨询。" data-zh="無論您正在規劃跨境傳承，或只是想了解私募壽險是否適合您，都歡迎預約一次一對一諮詢。" data-en="Whether you're planning cross-border succession or simply exploring whether private placement life insurance is right for you, you're welcome to book a one-on-one consultation.">无论您正在规划跨境传承，或只是想了解私募寿险是否适合您，都欢迎预约一次一对一咨询。</p>
+        <div class="info-row"><span class="lbl" data-cn="地址" data-zh="地址" data-en="Office">地址</span><span class="val">Confluent Financial<br>135 W 50th St, New York, NY 10020<br><span data-cn="曼哈顿中城" data-zh="曼哈頓中城" data-en="Midtown Manhattan">曼哈顿中城</span></span></div>
+        <div class="info-row"><span class="lbl" data-cn="电邮" data-zh="電郵" data-en="Email">电邮</span><span class="val"><a href="mailto:hello@confluent-financial.com" style="color:var(--jade);border-bottom:1px solid var(--jade)">hello@confluent-financial.com</a>&nbsp;<span style="color:var(--brass);font-size:12px" data-cn="（示意）" data-zh="（示意）" data-en="(placeholder)">（示意）</span></span></div>
+        <div class="info-row"><span class="lbl" data-cn="电话" data-zh="電話" data-en="Phone">电话</span><span class="val">+1 (212) 000-0000&nbsp;<span style="color:var(--brass);font-size:12px" data-cn="（示意）" data-zh="（示意）" data-en="(placeholder)">（示意）</span></span></div>
+      </div>
+      <div class="form-card reveal">
+        <h3 data-cn="预约咨询" data-zh="預約諮詢" data-en="Request a consultation">预约咨询</h3>
+        <p class="sub" data-cn="填写以下信息，我们将于一个工作日内与您联系。" data-zh="填寫以下資訊，我們將於一個工作日內與您聯繫。" data-en="Share a few details and we'll be in touch within one business day.">填写以下信息，我们将于一个工作日内与您联系。</p>
+        <div class="field"><label data-cn="姓名" data-zh="姓名" data-en="Name">姓名</label><input id="f-name" type="text" data-cn-ph="您的姓名" data-zh-ph="您的姓名" data-en-ph="Your name" placeholder="您的姓名"></div>
+        <div class="field"><label data-cn="电邮" data-zh="電郵" data-en="Email">电邮</label><input id="f-email" type="email" data-cn-ph="您的电邮地址" data-zh-ph="您的電郵地址" data-en-ph="Your email" placeholder="您的电邮地址"></div>
+        <div class="field"><label data-cn="偏好沟通语言" data-zh="偏好溝通語言" data-en="Preferred language">偏好沟通语言</label>
+          <select id="f-lang"><option data-cn="中文" data-zh="中文" data-en="Mandarin">中文</option><option data-cn="English" data-zh="English" data-en="English">English</option></select>
+        </div>
+        <div class="field"><label data-cn="想咨询的内容" data-zh="想諮詢的內容" data-en="What can we help with?">想咨询的内容</label><textarea id="f-msg" data-cn-ph="简单描述您的需求…" data-zh-ph="簡單描述您的需求…" data-en-ph="Tell us briefly what you're looking for…" placeholder="简单描述您的需求…"></textarea></div>
+        <button type="button" class="btn-solid" style="width:100%;text-align:center" onclick="submitEnquiry()" data-cn="发送咨询" data-zh="送出諮詢" data-en="Send request">发送咨询</button>
+        <p class="form-note" data-cn="点击后将打开您的邮件应用，内容已自动填好，确认后寄出即可。" data-zh="點擊後將開啟您的郵件應用，內容已自動填好，確認後寄出即可。" data-en="This opens your email app with the message pre-filled — just review and send.">点击后将打开您的邮件应用，内容已自动填好，确认后寄出即可。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="mark" data-cn="Confluent Financial · 汇流财富" data-zh="Confluent Financial · 匯流財富" data-en="Confluent Financial">Confluent Financial · 汇流财富</div>
+        <p data-cn="跨境财富与家族传承规划 · 立足纽约曼哈顿中城。" data-zh="跨境財富與家族傳承規劃 · 立足紐約曼哈頓中城。" data-en="Cross-border wealth and family legacy planning · Based in Midtown Manhattan.">跨境财富与家族传承规划 · 立足纽约曼哈顿中城。</p>
+      </div>
+      <div class="foot-nav">
+        <div class="foot-col">
+          <h5 data-cn="导览" data-zh="導覽" data-en="Navigate">导览</h5>
+          <a href="#about" data-cn="关于我们" data-zh="關於我們" data-en="About">关于我们</a>
+          <a href="#services" data-cn="核心服务" data-zh="核心服務" data-en="Services">核心服务</a>
+          <a href="#legacy" data-cn="财富传承" data-zh="財富傳承" data-en="Legacy">财富传承</a>
+          <a href="#insights" data-cn="观点洞察" data-zh="觀點洞察" data-en="Insights">观点洞察</a>
+          <a href="#contact" data-cn="联系我们" data-zh="聯絡我們" data-en="Contact">联系我们</a>
+        </div>
+        <div class="foot-col">
+          <h5 data-cn="服务" data-zh="服務" data-en="Services">服务</h5>
+          <a href="#services">PPLI / PPVUL</a>
+          <a href="#services">VUL</a>
+          <a href="#services" data-cn="年金规划" data-zh="年金規劃" data-en="Annuities">年金规划</a>
+          <a href="#services" data-cn="税务整合" data-zh="稅務整合" data-en="Tax planning">税务整合</a>
+        </div>
+      </div>
+    </div>
+    <div class="disclosure">
+      <p data-cn="本网站所载内容仅供一般资讯参考，不构成个人化的财务、税务或法律建议。实际规划须视个人情况而定，建议咨询合资格的专业人士。" data-zh="本網站所載內容僅供一般資訊參考，不構成個人化的財務、稅務或法律建議。實際規劃須視個人情況而定，建議諮詢合資格的專業人士。" data-en="The content on this site is for general information only and does not constitute individualized financial, tax, or legal advice. Actual planning depends on personal circumstances; please consult a qualified professional.">本网站所载内容仅供一般资讯参考，不构成个人化的财务、税务或法律建议。实际规划须视个人情况而定，建议咨询合资格的专业人士。</p>
+    </div>
+    <div class="copyright">
+      <span>© 2026 Confluent Financial. All rights reserved.</span>
+      <span data-cn="隐私政策 · 法律声明" data-zh="隱私權政策 · 法律聲明" data-en="Privacy Policy · Legal">隐私政策 · 法律声明</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function setLang(lang){
+    document.body.dataset.lang = lang;
+    document.documentElement.lang = (lang==='cn') ? 'zh-Hans' : (lang==='zh') ? 'zh-Hant' : 'en';
+    document.querySelectorAll('[data-'+lang+']').forEach(function(el){
+      if(el.hasAttribute('data-'+lang+'-html')) return;
+      el.textContent = el.getAttribute('data-'+lang);
+    });
+    document.querySelectorAll('[data-'+lang+'-html]').forEach(function(el){
+      el.innerHTML = el.getAttribute('data-'+lang+'-html');
+    });
+    document.querySelectorAll('[data-'+lang+'-ph]').forEach(function(el){
+      el.setAttribute('placeholder', el.getAttribute('data-'+lang+'-ph'));
+    });
+    ['cn','zh','en'].forEach(function(l){
+      document.getElementById('btn-'+l).classList.toggle('active', l===lang);
+    });
+  }
+
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function(){ nav.classList.toggle('scrolled', window.scrollY > 40); });
+  // close mobile menu on link tap
+  document.getElementById('navlinks').addEventListener('click', function(e){
+    if(e.target.tagName === 'A') nav.classList.remove('open');
+  });
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.14});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // ===== 收件邮箱：上线前改成你的真实邮箱 / change this to your real inbox before launch =====
+  var CONTACT_EMAIL = 'hello@confluent-financial.com';
+
+  function submitEnquiry(){
+    var l = document.body.dataset.lang;
+    var name = (document.getElementById('f-name').value || '').trim();
+    var email = (document.getElementById('f-email').value || '').trim();
+    var sel = document.getElementById('f-lang');
+    var pref = sel.options[sel.selectedIndex].text;
+    var message = (document.getElementById('f-msg').value || '').trim();
+
+    if(!name || !email){
+      alert(l==='en' ? 'Please enter your name and email.'
+          : l==='zh' ? '請填寫您的姓名與電郵。'
+          : '请填写您的姓名与电邮。');
+      return;
+    }
+
+    var subjMap = {cn:'咨询预约 — ', zh:'諮詢預約 — ', en:'Consultation request — '};
+    var subject = subjMap[l] + name;
+    var bodyLines = (l==='en')
+      ? ['Name: '+name, 'Email: '+email, 'Preferred language: '+pref, '', 'Message:', message]
+      : ['姓名：'+name, '电邮：'+email, '偏好语言：'+pref, '', '咨询内容：', message];
+    var body = bodyLines.join('\n');
+
+    window.location.href = 'mailto:' + CONTACT_EMAIL
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body);
+  }
+
+  setLang('cn'); // default: Simplified Chinese
+</script>
+</body>
+</html>
